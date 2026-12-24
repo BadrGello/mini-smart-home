@@ -1,9 +1,7 @@
 opencv-python
+numpy
 cmake
 dlib
 face_recognition
-numpy
-tensorflow
-keras
-pathlib
-flet
+flet<0.26
+pyserial

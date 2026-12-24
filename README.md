@@ -1,35 +1,37 @@
+# Mini smart home
 
-Computer Vision Part :-
-=========================================================
+A small smart home we built to finish our Mind Cloud training in 2024: a door that recognises your face, sensors that react to the room, and a control panel on the computer.
 
-This Part demonstrates real-time face recognition using OpenCV (`cv2`) and the `face_recognition` library in Python. The script captures video from the webcam, processes each frame to detect and recognize faces, and then displays the video with rectangles drawn around the recognized faces.
+- **Door:** opens with a face it knows, a keypad password, or a button on the control panel
+- **Alarm:** when the house is locked, a motion sensor sends a warning
+- **Lights:** come on when it gets dark
+- **Fan:** speeds up as the room gets hotter
 
-Requirements
-------------
+The house runs on an ATmega8 chip on a circuit board we designed. The computer handles the camera and talks to the chip over USB.
 
-To install the required packages, run:
+![The circuit board](Microcontroller%20%26%20Hardware/Altium%20-%20Shc%20%26%20PCB%20Pictures/PCB-Top..png)
 
-    cd /Computervision
-    pip install -r requirements.txt
+## What's here
 
-How to Use
-----------
+| Folder | Contents |
+|---|---|
+| `Computervision` | Face recognition and the control panel (Python) |
+| `Microcontroller & Hardware` | Code for the chip, wiring pictures and pin maps |
+| `Final Report & Deliverables` | Final report and circuit board files (Altium) |
 
-1.  **Place a Known Face Image:**
-    *   Place an image file of the person you want to recognize (e.g., `amir.png`) in the same directory as the script.
-2.  **Run the Script:**
-    *   Use the following command to run the script:
-    ````
-        python face_recognition.py
-    ````
-3.  **How It Works:**
-    *   The script will:
-        *   Capture video from the default webcam.
-        *   Load a known face from the provided image (`amir.png`).
-        *   Detect faces in each video frame.
-        *   Compare detected faces with the known face encoding.
-        *   Draw a rectangle around recognized faces and display the name.
-        *   Print a `Face Detected` flag to the console (`1` if a face is recognized, `0` otherwise).
-4.  **Stop the Script:**
-    *   Press the `q` key to stop the video capture and close all windows.
+## Run the control panel
 
+You need a webcam. The `dlib` package can take a while to install. Run this from the main folder:
+
+```bash
+pip install -r Computervision/requirements.txt
+python Computervision/face_detection_with_gui.py
+```
+
+To teach it a face, put a photo in `Computervision/Database` named after the person, such as `badr.jpg`. Photos stay on your computer.
+
+The door, keypad and sensors need the hardware, connected on port `COM4`. You can see the circuit in our [Tinkercad simulation](https://www.tinkercad.com/things/emIDLEaHkLq-mindcloud-megaproject-microcontroller-team-11).
+
+## Made by
+
+Team 11: Lojine Sameh, Badr Elsayed and Amir Kaseb.

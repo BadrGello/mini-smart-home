@@ -1,0 +1,4 @@
+__pycache__/
+# Photos of people
+Computervision/Database/*
+!Computervision/Database/.gitkeep
